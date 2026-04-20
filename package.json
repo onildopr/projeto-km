@@ -1,0 +1,76 @@
+{
+  "name": "projeto-km",
+  "version": "1.0.1",
+  "description": "KM - Correção por Cidade",
+  "main": "main.js",
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server.js",
+    "pw:install": "npx playwright install",
+    "dist": "electron-builder",
+    "dist:dir": "electron-builder --win dir"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "electron-updater": "^6.8.3",
+    "express": "^5.2.1",
+    "playwright": "^1.58.2"
+  },
+  "devDependencies": {
+    "electron": "^40.8.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.onildo.projetokm",
+    "productName": "Projeto KM",
+    "compression": "store",
+    "asar": true,
+    "asarUnpack": [
+      "server.js",
+      "node_modules/playwright/**",
+      "node_modules/playwright-core/**"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "conferencia.js",
+      "server.js",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "extraResources": [
+      {
+        "from": "ms-playwright",
+        "to": "ms-playwright"
+      }
+    ],
+    "publish": [
+      {
+        "provider": "github"
+      }
+    ]
+  }
+}
